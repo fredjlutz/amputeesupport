@@ -1,0 +1,156 @@
+{
+  "nav": {
+    "journey": "Journey",
+    "daily": "Daily",
+    "exercises": "Exercises",
+    "wellbeing": "Wellbeing",
+    "settings": "Settings"
+  },
+  "crisis": {
+    "buttonLabel": "Help",
+    "title": "I need help now",
+    "subtitle": "These are free, confidential lines — available 24/7.",
+    "close": "Close"
+  },
+  "journey": {
+    "title": "Journey",
+    "subtitle": "Real voices from people who have been where you are.",
+    "moments": {
+      "1": "Before the amputation",
+      "2": "First days in hospital",
+      "3": "Coming home",
+      "4": "The long wait",
+      "5": "The first fitting",
+      "6": "The bad days",
+      "7": "Family and caregivers",
+      "8": "Milestones",
+      "9": "Years later"
+    }
+  },
+  "daily": {
+    "title": "Daily check-in",
+    "socketComfort": {
+      "label": "Socket comfort",
+      "question": "How comfortable is your socket today?",
+      "hint": "0 = unbearable, 10 = perfect fit"
+    },
+    "skinCheck": {
+      "label": "Skin check",
+      "question": "Have you checked your stump skin today?",
+      "yes": "Yes, all clear",
+      "concern": "Yes, I have a concern"
+    },
+    "pain": {
+      "label": "Pain diary",
+      "phantom": "Phantom limb pain",
+      "residual": "Stump pain",
+      "phantomHint": "Pain or sensation in the limb that is no longer there",
+      "residualHint": "Pain in the remaining part of your limb",
+      "note": "Add a note (optional)"
+    },
+    "mood": {
+      "label": "How are you feeling?",
+      "1": "Very low",
+      "2": "Low",
+      "3": "Okay",
+      "4": "Good",
+      "5": "Great"
+    },
+    "complete": "Check-in complete",
+    "save": "Save"
+  },
+  "exercises": {
+    "title": "Exercises",
+    "phase": {
+      "pre_prosthetic": "Pre-prosthetic",
+      "early_prosthetic": "Early prosthetic",
+      "advanced_prosthetic": "Advanced prosthetic"
+    },
+    "locked": "This exercise is for a later stage. Keep going — you will get there.",
+    "clinicalNote": "These exercises were reviewed by a registered physiotherapist."
+  },
+  "mirrorTherapy": {
+    "title": "Mirror therapy",
+    "intro": "Mirror therapy can reduce phantom limb pain. Your phone camera acts as the mirror — no equipment needed.",
+    "start": "Start session",
+    "duration": "10-minute session"
+  },
+  "mentalHealth": {
+    "title": "Wellbeing",
+    "checkIn": "Weekly check-in",
+    "grief": "Understanding grief",
+    "badDays": "When bad days come",
+    "getHelp": "When to get help"
+  },
+  "skinCare": {
+    "title": "Skin and stump care",
+    "daily": "Daily care",
+    "redFlags": "Red flags",
+    "wounds": "Wound care",
+    "massage": "Stump massage",
+    "cleaning": "Cleaning your socket"
+  },
+  "fallPrevention": {
+    "title": "Fall prevention",
+    "home": "Home safety",
+    "footwear": "Safe footwear",
+    "surfaces": "Wet and uneven surfaces"
+  },
+  "escalation": {
+    "title": "When to get help",
+    "green": "Self-manage",
+    "amber": "Contact your prosthetist",
+    "red": "Seek help now",
+    "greenDesc": "You can manage this with the guidance in the app.",
+    "amberDesc": "Contact your prosthetist or clinic within 24–48 hours.",
+    "redDesc": "Seek immediate medical attention."
+  },
+  "caregiver": {
+    "title": "For caregivers",
+    "subtitle": "Support for the person supporting someone through this.",
+    "stumpCare": "Stump care",
+    "transfers": "Safe transfers",
+    "fallPrevention": "Fall prevention at home",
+    "emotional": "What your person is going through",
+    "selfCare": "Looking after yourself"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "phase": "My stage",
+    "notifications": "Reminders",
+    "exerciseReminder": "Exercise reminder",
+    "skinCheckReminder": "Skin check reminder",
+    "data": "My data",
+    "export": "Export my data",
+    "delete": "Delete all my data",
+    "deleteConfirm": "This will permanently delete all your health records in the app. This cannot be undone.",
+    "deleteConfirmButton": "Delete my data",
+    "cancel": "Cancel",
+    "caregiverMode": "Switch to caregiver mode",
+    "about": "About NAVU"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong. Please try again.",
+    "offline": "You are offline. All features are still available.",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "phq": {
+    "title": "Wellbeing check-in",
+    "intro": "Two quick questions about how you have been feeling over the last 2 weeks.",
+    "notAtAll": "Not at all",
+    "severalDays": "Several days",
+    "moreThanHalf": "More than half the days",
+    "nearlyEveryDay": "Nearly every day",
+    "crisis": {
+      "title": "We want to make sure you are safe",
+      "body": "Based on what you told us, we want to show you some support resources. They are free, confidential, and available now.",
+      "callNow": "Call now"
+    }
+  }
+}

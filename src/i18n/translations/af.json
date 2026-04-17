@@ -1,0 +1,108 @@
+{
+  "nav": {
+    "journey": "Reis",
+    "daily": "Daagliks",
+    "exercises": "Oefeninge",
+    "wellbeing": "Welstand",
+    "settings": "Instellings"
+  },
+  "crisis": {
+    "buttonLabel": "Hulp",
+    "title": "Ek het nou hulp nodig",
+    "subtitle": "Hierdie lyne is gratis en vertroulik — 24/7 beskikbaar.",
+    "close": "Sluit"
+  },
+  "journey": {
+    "title": "Reis",
+    "subtitle": "Regte stemme van mense wat dieselfde pad gestap het.",
+    "moments": {
+      "1": "Voor die amputasie",
+      "2": "Eerste dae in die hospitaal",
+      "3": "Tuiskoms",
+      "4": "Die lang wag",
+      "5": "Die eerste passing",
+      "6": "Die slegte dae",
+      "7": "Gesin en versorgers",
+      "8": "Mylpale",
+      "9": "Jare later"
+    }
+  },
+  "daily": {
+    "title": "Daaglikse inskerming",
+    "socketComfort": {
+      "label": "Socket-gemak",
+      "question": "Hoe gemaklik is jou socket vandag?",
+      "hint": "0 = ondraaglik, 10 = perfekte passing"
+    },
+    "skinCheck": {
+      "label": "Velkontrole",
+      "question": "Het jy vandag jou stomp se vel nagegaan?",
+      "yes": "Ja, alles is reg",
+      "concern": "Ja, ek het 'n bekommernis"
+    },
+    "pain": {
+      "label": "Pyndagboek",
+      "phantom": "Fantasiepyn",
+      "residual": "Stompyn",
+      "phantomHint": "Pyn of gevoel in die ledemaat wat nie meer daar is nie",
+      "residualHint": "Pyn in die oorblywende deel van jou ledemaat",
+      "note": "Voeg 'n nota by (opsioneel)"
+    },
+    "mood": {
+      "label": "Hoe voel jy?",
+      "1": "Baie laag",
+      "2": "Laag",
+      "3": "Okay",
+      "4": "Goed",
+      "5": "Uitstekend"
+    },
+    "complete": "Inskerming klaar",
+    "save": "Stoor"
+  },
+  "exercises": {
+    "title": "Oefeninge",
+    "phase": {
+      "pre_prosthetic": "Voor-proseties",
+      "early_prosthetic": "Vroeë proseties",
+      "advanced_prosthetic": "Gevorderde proseties"
+    },
+    "locked": "Hierdie oefening is vir 'n later stadium. Hou aan — jy sal daar uitkom.",
+    "clinicalNote": "Hierdie oefeninge is deur 'n geregistreerde fisioterapeut nagegaan."
+  },
+  "mirrorTherapy": {
+    "title": "Spieëlterapie",
+    "intro": "Spieëlterapie kan fantasiepyn verminder. Jou foon se kamera dien as die spieël — geen toerusting nodig nie.",
+    "start": "Begin sessie",
+    "duration": "10-minuut sessie"
+  },
+  "mentalHealth": {
+    "title": "Geestesgesondheid",
+    "checkIn": "Weeklikse inskerming",
+    "grief": "Rou verstaan",
+    "badDays": "Wanneer slegte dae kom",
+    "getHelp": "Wanneer om hulp te soek"
+  },
+  "common": {
+    "loading": "Laai...",
+    "error": "Iets het verkeerd gegaan. Probeer asseblief weer.",
+    "offline": "Jy is vanlyn. Alle funksies is steeds beskikbaar.",
+    "back": "Terug",
+    "next": "Volgende",
+    "done": "Klaar",
+    "save": "Stoor",
+    "cancel": "Kanselleer"
+  },
+  "phq": {
+    "title": "Geestesgesondheid-inskerming",
+    "intro": "Twee vinnige vrae oor hoe jy die afgelope twee weke gevoel het.",
+    "notAtAll": "Glad nie",
+    "severalDays": "Verskeie dae",
+    "moreThanHalf": "Meer as die helfte van die dae",
+    "nearlyEveryDay": "Byna elke dag",
+    "crisis": {
+      "title": "Ons wil seker maak jy is veilig",
+      "body": "Op grond van wat jy ons vertel het, wil ons jou ondersteuningsbronne wys. Hulle is gratis, vertroulik en nou beskikbaar.",
+      "callNow": "Skakel nou"
+    }
+  }
+}

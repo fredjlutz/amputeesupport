@@ -1,0 +1,108 @@
+{
+  "nav": {
+    "journey": "Uhambo",
+    "daily": "Yemihla ngemihla",
+    "exercises": "Imisebenzi",
+    "wellbeing": "Impilo",
+    "settings": "Izicwangciso"
+  },
+  "crisis": {
+    "buttonLabel": "Uncedo",
+    "title": "Ndifuna uncedo ngoku",
+    "subtitle": "Ezi zilaini zamahhala, ziyimfihlo — ziyafumaneka ngeyure nganye, usuku lonke.",
+    "close": "Vala"
+  },
+  "journey": {
+    "title": "Uhambo",
+    "subtitle": "Amazwi enyani abantu ababekuyo nawe.",
+    "moments": {
+      "1": "Phambi kokusikwa",
+      "2": "Iintsuku zokuqala esibhedlela",
+      "3": "Ukubuya ekhaya",
+      "4": "Ukulinda ixesha elide",
+      "5": "Ukugqoka kwokuqala",
+      "6": "Iintsuku ezimbi",
+      "7": "Usapho nabanakekeli",
+      "8": "Amanyathelo abalulekileyo",
+      "9": "Iminyaka emva"
+    }
+  },
+  "daily": {
+    "title": "Ukuhlola kwemihla ngemihla",
+    "socketComfort": {
+      "label": "Ukuphila kwesocket",
+      "question": "Isocket yakho iphila kangakanani namhlanje?",
+      "hint": "0 = ayamukeleki, 10 = ifaneleka ngokupheleleyo"
+    },
+    "skinCheck": {
+      "label": "Ukuhlola isikhumba",
+      "question": "Uhlole isikhumba sakho samathunjana namhlanje?",
+      "yes": "Ewe, yonke into ilungile",
+      "concern": "Ewe, ndinekhuba"
+    },
+    "pain": {
+      "label": "Idayari yentlungu",
+      "phantom": "Intlungu yesitho esisusiweyo",
+      "residual": "Intlungu yesitho esiseleyo",
+      "phantomHint": "Intlungu okanye imvakalelo kwisitho esingasekhoyo",
+      "residualHint": "Intlungu kwicandelo eliseleyo lesitho sakho",
+      "note": "Yongeza amanothi (ukhetho)"
+    },
+    "mood": {
+      "label": "Uziva njani?",
+      "1": "Ndiwa kakhulu",
+      "2": "Ndiwa",
+      "3": "Kulungile",
+      "4": "Ndikhona",
+      "5": "Ndikhona kakhulu"
+    },
+    "complete": "Ukuhlola kuphelile",
+    "save": "Gcina"
+  },
+  "exercises": {
+    "title": "Imisebenzi yomzimba",
+    "phase": {
+      "pre_prosthetic": "Phambi kwe-prosthetic",
+      "early_prosthetic": "Ekuqaleni kwe-prosthetic",
+      "advanced_prosthetic": "I-prosthetic ephuhliweyo"
+    },
+    "locked": "Le misebenzi yesigaba esilandelayo. Qhubeka — uya kufika apho.",
+    "clinicalNote": "Le misebenzi ibuyekezwe ngu-physiotherapist obhaliswe ngokusemthethweni."
+  },
+  "mirrorTherapy": {
+    "title": "Ukuphilisa ngesipili",
+    "intro": "Ukuphilisa ngesipili kunokunciphisa intlungu yesitho esisusiweyo. Ikhamera yefowuni yakho isebenza njengespili — akukho zixhobo ezifunekayo.",
+    "start": "Qala umhlangano",
+    "duration": "Umhlangano weemizuzu eyi-10"
+  },
+  "mentalHealth": {
+    "title": "Impilo yengqondo",
+    "checkIn": "Ukuhlola kweveki",
+    "grief": "Ukuqonda isilusizi",
+    "badDays": "Xa iintsuku ezimbi zifika",
+    "getHelp": "Xa udinga uncedo"
+  },
+  "common": {
+    "loading": "Iyalayisha...",
+    "error": "Kukho into engahambanga kakuhle. Zama kwakhona.",
+    "offline": "Awuxhunyiwe. Zonke iimpawu zisafumaneka.",
+    "back": "Emuva",
+    "next": "Okulandelayo",
+    "done": "Kwenziwe",
+    "save": "Gcina",
+    "cancel": "Rhoxisa"
+  },
+  "phq": {
+    "title": "Ukuhlola kwempilo yengqondo",
+    "intro": "Imibuzo emibini emifutshane malunga nendlela uzive ngayo kwiiveki ezimbini ezidlulileyo.",
+    "notAtAll": "Konke nje",
+    "severalDays": "Iintsuku ezimbalwa",
+    "moreThanHalf": "Ngaphezulu kwesiqingatha sezintsuku",
+    "nearlyEveryDay": "Phantse yonke imihla",
+    "crisis": {
+      "title": "Sifuna ukuqinisekisa ukhuseleko lwakho",
+      "body": "Ngokusekelwe kwinto osixelele yona, sifuna ukukubonisa izixhobo zenkxaso. Zamahhala, ziyimfihlo, kwaye ziyafumaneka ngoku.",
+      "callNow": "Tsalela ngoku"
+    }
+  }
+}
