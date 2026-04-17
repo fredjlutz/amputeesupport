@@ -1,31 +1,15 @@
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet, ActivityIndicator} from 'react-native';
+import Video from 'react-native-video';
 
 interface VideoPlayerProps {
-  /** Local file URI (bundled asset or downloaded for offline use). */
   source: string;
   title?: string;
-  /** Language of the audio track currently loaded. */
   audioLanguage?: string;
-  /** Available language audio tracks for this video. Same video, different audio. */
   availableLanguages?: string[];
   onLanguageChange?: (language: string) => void;
 }
 
-/**
- * Offline Video Player
- *
- * Plays locally cached video files with swappable language audio tracks.
- * Per the content strategy: same video, different dubbed audio tracks for each language.
- * All video content is pre-downloaded during onboarding for offline use.
- *
- * Uses react-native-video for playback.
- * Touch targets min 48dp (Principle 12 — one-handed operation).
- * Aggressively compressed media for low-storage devices (Principle 15).
- *
- * TODO: Wire up react-native-video in the actual implementation.
- * This component provides the UI shell and interface contract.
- */
 export default function VideoPlayer({
   source,
   title,
@@ -33,52 +17,74 @@ export default function VideoPlayer({
   availableLanguages = ['English', 'isiZulu', 'isiXhosa', 'Afrikaans'],
   onLanguageChange,
 }: VideoPlayerProps): React.JSX.Element {
-  const [playing, setPlaying] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [paused, setPaused] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-  function togglePlay() {
-    // TODO: integrate react-native-video
-    setPlaying(p => !p);
+  if (!source) {
+    return (
+      <View style={styles.container}>
+        <View style={styles.videoSurface}>
+          <Text style={styles.comingSoonIcon}>▶</Text>
+          <Text style={styles.comingSoonText}>Video coming soon</Text>
+        </View>
+        {title && (
+          <View style={styles.meta}>
+            <Text style={styles.title}>{title}</Text>
+          </View>
+        )}
+      </View>
+    );
+  }
+
+  if (error) {
+    return (
+      <View style={styles.container}>
+        <View style={styles.videoSurface}>
+          <Text style={styles.comingSoonText}>Could not load video</Text>
+        </View>
+      </View>
+    );
   }
 
   return (
     <View style={styles.container}>
-      {/* Video surface */}
       <View style={styles.videoSurface}>
+        <Video
+          source={{uri: source}}
+          style={StyleSheet.absoluteFill}
+          paused={paused}
+          resizeMode="contain"
+          onLoad={() => setLoading(false)}
+          onError={() => { setLoading(false); setError(true); }}
+        />
+
         {loading && <ActivityIndicator size="large" color="#FFFFFF" />}
+
         {!loading && (
           <TouchableOpacity
             style={styles.playOverlay}
-            onPress={togglePlay}
-            accessibilityLabel={playing ? 'Pause video' : 'Play video'}
+            onPress={() => setPaused(p => !p)}
+            accessibilityLabel={paused ? 'Play video' : 'Pause video'}
             accessibilityRole="button">
-            {!playing && <Text style={styles.playIcon}>▶</Text>}
+            {paused && <Text style={styles.playIcon}>▶</Text>}
           </TouchableOpacity>
         )}
       </View>
 
-      {/* Meta */}
       <View style={styles.meta}>
         {title && <Text style={styles.title}>{title}</Text>}
 
-        {/* Language switcher */}
         {availableLanguages.length > 1 && (
           <View style={styles.languageRow}>
             <Text style={styles.languageLabel}>Audio: </Text>
             {availableLanguages.map(lang => (
               <TouchableOpacity
                 key={lang}
-                style={[
-                  styles.langButton,
-                  lang === audioLanguage && styles.langButtonActive,
-                ]}
+                style={[styles.langButton, lang === audioLanguage && styles.langButtonActive]}
                 onPress={() => onLanguageChange?.(lang)}
                 accessibilityLabel={`Switch audio to ${lang}`}>
-                <Text
-                  style={[
-                    styles.langText,
-                    lang === audioLanguage && styles.langTextActive,
-                  ]}>
+                <Text style={[styles.langText, lang === audioLanguage && styles.langTextActive]}>
                   {lang}
                 </Text>
               </TouchableOpacity>
@@ -105,8 +111,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   playOverlay: {
-    width: '100%',
-    height: '100%',
+    ...StyleSheet.absoluteFillObject,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -114,6 +119,16 @@ const styles = StyleSheet.create({
     fontSize: 48,
     color: '#FFFFFF',
     opacity: 0.9,
+  },
+  comingSoonIcon: {
+    fontSize: 32,
+    color: '#333',
+    marginBottom: 8,
+  },
+  comingSoonText: {
+    fontSize: 14,
+    color: '#555',
+    fontStyle: 'italic',
   },
   meta: {
     backgroundColor: '#1A1A1A',

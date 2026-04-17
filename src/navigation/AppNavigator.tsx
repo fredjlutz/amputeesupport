@@ -6,6 +6,7 @@ import SkinCareScreen from '../screens/SkinCare';
 import FallPreventionScreen from '../screens/FallPrevention';
 import MirrorTherapyScreen from '../screens/MirrorTherapy';
 import EscalationScreen from '../screens/Escalation';
+import ExerciseDetailScreen from '../screens/ExerciseDetail';
 import {COLORS} from '../constants/colors';
 
 export type RootStackParamList = {
@@ -15,6 +16,13 @@ export type RootStackParamList = {
   FallPrevention: undefined;
   MirrorTherapy: undefined;
   Escalation: undefined;
+  ExerciseDetail: {
+    id: string;
+    title: string;
+    why: string;
+    durationMinutes: number;
+    videoSource?: string;
+  };
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -49,6 +57,15 @@ export default function AppNavigator(): React.JSX.Element {
         name="Escalation"
         component={EscalationScreen}
         options={{...HEADER_OPTS, headerShown: true, title: 'Symptom Guide'}}
+      />
+      <Stack.Screen
+        name="ExerciseDetail"
+        component={ExerciseDetailScreen}
+        options={({route}) => ({
+          ...HEADER_OPTS,
+          headerShown: true,
+          title: route.params.title,
+        })}
       />
     </Stack.Navigator>
   );

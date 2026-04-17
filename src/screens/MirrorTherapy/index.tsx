@@ -1,31 +1,27 @@
-import React, {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import {RNCamera} from 'react-native-camera';
 import {useTranslation} from 'react-i18next';
 import {COLORS} from '../../constants/colors';
 
 /**
  * Guided Mirror Therapy
  *
- * Smartphone camera acts as the mirror surface.
+ * Front camera acts as the mirror surface — no equipment required.
  * Guided 4-phase session with step-through narration cues.
- * No equipment required — zero cost to user.
  *
  * Why: Phantom limb pain affects 64–80% of lower-limb amputees.
  * Mirror therapy: 11.7% PLP incidence in intervention vs 28.3% in controls.
  * Expert Delphi consensus: highest-priority non-pharmacological PLP intervention.
- * Absent from every benchmarked app globally — first-mover advantage.
  *
- * Session phases (from narration-scripts.md Exercise 4):
- * 1. Position (get settled, hold phone correctly)
- * 2. Settle — 1 min (close eyes, 3 breaths, notice current pain)
- * 3. Movement — 6 min (slow movements with intact leg, watch screen)
- * 4. Wind down — 1 min (stillness, 3 breaths, check pain again)
+ * Session phases:
+ * 1. Position — get settled, hold phone correctly
+ * 2. Settle — 1 min, close eyes, 3 breaths, notice current pain
+ * 3. Movement — 6 min, slow movements with intact leg, watch screen
+ * 4. Wind down — 1 min, stillness, 3 breaths, check pain again
  *
- * Phase cues are shown as text overlay over the camera feed.
- * TODO: Replace cameraPlaceholder with react-native-camera feed.
- * TODO: Play per-phase audio files via react-native-track-player.
- *
- * Clinical review required before publishing session content.
+ * Audio narration: wire per-phase MP3s to AudioPlayer once recorded.
+ * Files: assets/audio/mirror-position.mp3 etc.
  */
 
 type SessionState = 'intro' | 'setup' | 'session' | 'complete';
@@ -76,6 +72,7 @@ const PHASES: Phase[] = [
 
 export default function MirrorTherapyScreen(): React.JSX.Element {
   const {t} = useTranslation();
+  const cameraRef = useRef<RNCamera>(null);
   const [state, setState] = useState<SessionState>('intro');
   const [phaseIndex, setPhaseIndex] = useState(0);
 
@@ -92,7 +89,7 @@ export default function MirrorTherapyScreen(): React.JSX.Element {
     }
   }
 
-  // ── Intro ──────────────────────────────────────────────────────────────────
+  // ── Intro ────────────────────────────────────────────────────────────────
 
   if (state === 'intro') {
     return (
@@ -124,7 +121,7 @@ export default function MirrorTherapyScreen(): React.JSX.Element {
     );
   }
 
-  // ── Setup ──────────────────────────────────────────────────────────────────
+  // ── Setup ────────────────────────────────────────────────────────────────
 
   if (state === 'setup') {
     return (
@@ -152,7 +149,7 @@ export default function MirrorTherapyScreen(): React.JSX.Element {
     );
   }
 
-  // ── Session ────────────────────────────────────────────────────────────────
+  // ── Session ──────────────────────────────────────────────────────────────
 
   if (state === 'session') {
     const phase = PHASES[phaseIndex];
@@ -160,20 +157,27 @@ export default function MirrorTherapyScreen(): React.JSX.Element {
 
     return (
       <View style={styles.sessionContainer}>
-        {/* Camera area */}
         <View style={styles.cameraArea}>
-          {/* TODO: Replace with <RNCamera> component */}
-          <View style={styles.cameraPlaceholder}>
-            <Text style={styles.cameraPlaceholderText}>Camera view</Text>
-            <Text style={styles.cameraNote}>(react-native-camera)</Text>
-          </View>
+          <RNCamera
+            ref={cameraRef}
+            style={StyleSheet.absoluteFill}
+            type={RNCamera.Constants.Type.front}
+            captureAudio={false}
+            notAuthorizedView={
+              <View style={styles.cameraFallback}>
+                <Text style={styles.cameraFallbackTitle}>Camera permission needed</Text>
+                <Text style={styles.cameraFallbackBody}>
+                  Mirror therapy uses your front camera as a mirror surface.
+                  Enable camera access in Settings to use this feature.
+                </Text>
+              </View>
+            }
+          />
 
-          {/* Phase label — top left */}
           <View style={styles.phaseChip}>
             <Text style={styles.phaseChipText}>{phase.label}</Text>
           </View>
 
-          {/* Progress dots — top right */}
           <View style={styles.phaseDots}>
             {PHASES.map((p, i) => (
               <View
@@ -188,7 +192,6 @@ export default function MirrorTherapyScreen(): React.JSX.Element {
           </View>
         </View>
 
-        {/* Narration panel */}
         <View style={styles.narrationPanel}>
           <Text style={styles.narrationHeading}>{phase.heading}</Text>
           <Text style={styles.narrationBody}>{phase.body}</Text>
@@ -216,7 +219,7 @@ export default function MirrorTherapyScreen(): React.JSX.Element {
     );
   }
 
-  // ── Complete ───────────────────────────────────────────────────────────────
+  // ── Complete ─────────────────────────────────────────────────────────────
 
   return (
     <View style={styles.container}>
@@ -260,19 +263,28 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {color: COLORS.textWhite, fontSize: 17, fontWeight: '700'},
 
-  // Session layout
   sessionContainer: {flex: 1, backgroundColor: COLORS.blackOverlay},
-  cameraArea: {flex: 1, position: 'relative'},
-  cameraPlaceholder: {
+  cameraArea: {flex: 1, position: 'relative', backgroundColor: '#111'},
+  cameraFallback: {
     flex: 1,
-    backgroundColor: '#111',
     justifyContent: 'center',
     alignItems: 'center',
+    padding: 32,
   },
-  cameraPlaceholderText: {color: '#555', fontSize: 16},
-  cameraNote: {color: '#333', fontSize: 12, marginTop: 4},
+  cameraFallbackTitle: {
+    color: '#AAA',
+    fontSize: 16,
+    fontWeight: '700',
+    textAlign: 'center',
+    marginBottom: 10,
+  },
+  cameraFallbackBody: {
+    color: '#666',
+    fontSize: 13,
+    textAlign: 'center',
+    lineHeight: 20,
+  },
 
-  // Phase indicator (top-left overlay)
   phaseChip: {
     position: 'absolute',
     top: 16,
@@ -284,7 +296,6 @@ const styles = StyleSheet.create({
   },
   phaseChipText: {color: COLORS.textWhite, fontSize: 12, fontWeight: '700'},
 
-  // Progress dots (top-right overlay)
   phaseDots: {
     position: 'absolute',
     top: 20,
@@ -301,7 +312,6 @@ const styles = StyleSheet.create({
   phaseDotActive: {backgroundColor: COLORS.textWhite},
   phaseDotDone: {backgroundColor: 'rgba(255,255,255,0.65)'},
 
-  // Narration panel (bottom of screen)
   narrationPanel: {
     backgroundColor: COLORS.text,
     padding: 20,

@@ -228,7 +228,38 @@ export const JOURNEY_MOMENTS: JourneyMoment[] = [
   {
     id: 5,
     tagline: 'What getting fitted actually feels like — the real version.',
-    comingSoonFormat: 'Voice memo',
+    story: {
+      headline: 'The Day I Got My Leg',
+      contributor:
+        'Thandi — diabetic amputation 2020, first fitting 2022, Khayelitsha (voice memo in production)',
+      content: [
+        {
+          text:
+            'I had been waiting for two years. Two years of exercises and appointments and dates that moved and hope that I had to keep choosing to hold onto. The day the call finally came, I didn\'t believe it at first. I made the woman on the phone repeat the date three times.',
+        },
+        {
+          text:
+            'The clinic was cold and smelled like plastic. The prosthetist was a quiet man who worked quickly. He had me try on the socket and walk between two parallel bars while he watched. It was nothing like walking. It was like learning to walk on someone else\'s leg.',
+        },
+        {
+          text:
+            'I want to tell you this because nobody told me: the first fitting is not the moment everything gets better. It is the beginning of a whole new learning. The prosthesis felt foreign and heavy and wrong. I cried in the taxi home.',
+        },
+        {heading: 'What I understand now'},
+        {
+          text:
+            'That is normal. The brain and body take time to adjust to a new limb. The first session is not a finish line — it is the first day of the next phase.',
+        },
+        {
+          text:
+            'Three months later I was walking to the shop by myself. Six months later I walked my daughter to school on her first day. The prosthetist saw me at a follow-up and shook his head like he was surprised. I wasn\'t surprised. I had done the work.',
+        },
+        {
+          text:
+            'If your first fitting feels hard and strange and not like the miracle you imagined — you are not doing it wrong. You are at the beginning. Keep going.',
+        },
+      ],
+    },
   },
 
   {
@@ -321,7 +352,47 @@ export const JOURNEY_MOMENTS: JourneyMoment[] = [
   {
     id: 8,
     tagline: 'The small victories that add up — getting back to life.',
-    comingSoonFormat: 'Voice memo',
+    story: {
+      headline: 'The First Time I Cooked Again',
+      contributor:
+        'Mpho — above-knee amputation 2021, Soweto (voice memo in production)',
+      content: [
+        {
+          text:
+            'The first time I cooked a meal after coming home, I stood at the stove on crutches and made pap and chicken for my family. It took me twice as long as it used to. I spilled things. My arms ached.',
+        },
+        {
+          text:
+            'When we sat down to eat, my youngest daughter said "Mama cooked." Like an announcement. Like it meant something. It did mean something.',
+        },
+        {heading: 'The milestones nobody talks about'},
+        {
+          text:
+            'People talk about walking. Walking is the milestone everyone asks about. "Are you walking yet?" But the milestones that changed my life were quieter than that.',
+        },
+        {
+          text:
+            'The first time I got myself to the bathroom in the night without waking anyone up. The first time I went to church. The first time I took a taxi alone — I stood on that pavement for twenty minutes before I got on, but I got on.',
+        },
+        {
+          text:
+            'The first time I sat with my children and was present with them, not just surviving the day. That one surprised me. I hadn\'t realised how much of my mind had been taken up by pain and worry until the day I noticed it wasn\'t anymore.',
+        },
+        {heading: 'What I learned about milestones'},
+        {
+          text:
+            'You do not have to earn them. You do not have to wait until you are fully recovered, until the prosthesis fits perfectly, until you are not tired anymore. A small victory is a real victory.',
+        },
+        {
+          text:
+            'Write them down. Or tell someone. When the hard days come — and they will come — you need to be able to look back and see how far you have already walked.',
+        },
+        {
+          text:
+            'I still have hard days. But I also have a long list of things I thought I would not be able to do again, that I have now done. That list keeps growing.',
+        },
+      ],
+    },
   },
 
   {

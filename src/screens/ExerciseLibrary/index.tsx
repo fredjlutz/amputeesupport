@@ -18,10 +18,8 @@ import {COLORS} from '../../constants/colors';
  * Phase gating: pre-prosthetic exercises are always unlocked.
  * Prosthetic phase content unlocks when user sets their phase to early/advanced.
  *
+ * Video files go in assets/video/ — add the filename to videoSource below.
  * All videos cached locally during onboarding (offline-first).
- * Same video file, language-specific dubbed audio tracks.
- *
- * Clinical review required before publishing any content.
  */
 
 interface Exercise {
@@ -31,6 +29,7 @@ interface Exercise {
   durationMinutes: number;
   priority?: 'high';
   why: string;
+  videoSource?: string;
 }
 
 const EXERCISES: Exercise[] = [
@@ -172,6 +171,15 @@ export default function ExerciseLibraryScreen(): React.JSX.Element {
             key={ex.id}
             style={[styles.card, !unlocked && styles.cardLocked]}
             disabled={!unlocked}
+            onPress={() =>
+              navigation.navigate('ExerciseDetail', {
+                id: ex.id,
+                title: ex.title,
+                why: ex.why,
+                durationMinutes: ex.durationMinutes,
+                videoSource: ex.videoSource ?? '',
+              })
+            }
             accessibilityLabel={
               unlocked
                 ? `${ex.title}, ${ex.durationMinutes} minutes`
@@ -185,18 +193,15 @@ export default function ExerciseLibraryScreen(): React.JSX.Element {
                 </Text>
                 <Text style={styles.cardMeta}>{ex.durationMinutes} min</Text>
               </View>
-              {unlocked && (
-                <Text style={styles.cardWhy}>{ex.why}</Text>
-              )}
+              {unlocked && <Text style={styles.cardWhy}>{ex.why}</Text>}
               {ex.priority === 'high' && (
                 <View style={styles.priorityBadge}>
                   <Text style={styles.priorityText}>Key exercise</Text>
                 </View>
               )}
+              {unlocked && <Text style={styles.cardArrow}>Watch →</Text>}
             </View>
-            {!unlocked && (
-              <Text style={styles.lockIcon}>🔒</Text>
-            )}
+            {!unlocked && <Text style={styles.lockIcon}>🔒</Text>}
           </TouchableOpacity>
         );
       })}
@@ -229,6 +234,8 @@ const styles = StyleSheet.create({
     shadowOffset: {width: 0, height: 1},
     shadowOpacity: 0.06,
     shadowRadius: 3,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   cardLocked: {opacity: 0.5},
   cardContent: {flex: 1},
@@ -242,12 +249,14 @@ const styles = StyleSheet.create({
   cardTitleLocked: {color: COLORS.textFaint},
   cardMeta: {fontSize: 12, color: COLORS.textFaint, flexShrink: 0},
   cardWhy: {fontSize: 13, color: COLORS.textMuted, lineHeight: 18, marginBottom: 6},
+  cardArrow: {fontSize: 13, color: COLORS.primary, fontWeight: '600'},
   priorityBadge: {
     backgroundColor: COLORS.amberBg,
     borderRadius: 4,
     paddingHorizontal: 8,
     paddingVertical: 2,
     alignSelf: 'flex-start',
+    marginBottom: 6,
   },
   priorityText: {fontSize: 11, color: COLORS.warning, fontWeight: '700'},
   lockIcon: {fontSize: 18},

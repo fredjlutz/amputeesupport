@@ -1,43 +1,75 @@
-import React, {useState, useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import TrackPlayer, {
+  Capability,
+  State,
+  usePlaybackState,
+  useProgress,
+} from 'react-native-track-player';
+
+let _playerSetup = false;
+
+async function ensurePlayer(): Promise<void> {
+  if (_playerSetup) return;
+  await TrackPlayer.setupPlayer({autoHandleInterruptions: true});
+  await TrackPlayer.updateOptions({
+    capabilities: [Capability.Play, Capability.Pause, Capability.Stop],
+    compactCapabilities: [Capability.Play, Capability.Pause],
+  });
+  _playerSetup = true;
+}
 
 interface AudioPlayerProps {
-  /** Local file URI (bundled asset or downloaded for offline use). */
   source: string;
   title?: string;
   language?: string;
 }
 
-/**
- * Offline Audio Player
- *
- * Plays locally cached audio files (voice memos, narration tracks).
- * All audio content is pre-downloaded during onboarding for offline use.
- *
- * Uses react-native-track-player for background-capable audio.
- * Touch targets are min 48dp for one-handed operation (Principle 12).
- *
- * TODO: Wire up react-native-track-player in the actual implementation.
- * This component currently provides the UI shell and interface contract.
- */
-export default function AudioPlayer({
-  source,
-  title,
-  language,
-}: AudioPlayerProps): React.JSX.Element {
-  const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [duration, setDuration] = useState(0);
+export default function AudioPlayer({source, title, language}: AudioPlayerProps): React.JSX.Element {
+  const playbackState = usePlaybackState();
+  const {position, duration} = useProgress();
+  const [loaded, setLoaded] = useState(false);
 
-  function formatTime(seconds: number): string {
-    const m = Math.floor(seconds / 60);
-    const s = Math.floor(seconds % 60);
-    return `${m}:${s.toString().padStart(2, '0')}`;
+  const isPlaying = playbackState.state === State.Playing;
+
+  useEffect(() => {
+    if (!source) return;
+    let cancelled = false;
+    ensurePlayer()
+      .then(() => TrackPlayer.reset())
+      .then(() => TrackPlayer.add({id: 'audio', url: source, title: title ?? 'Audio'}))
+      .then(() => { if (!cancelled) setLoaded(true); })
+      .catch(err => console.warn('[AudioPlayer]', err));
+    return () => {
+      cancelled = true;
+      TrackPlayer.reset().catch(() => {});
+    };
+  }, [source, title]);
+
+  async function togglePlay() {
+    if (!loaded) return;
+    if (isPlaying) {
+      await TrackPlayer.pause();
+    } else {
+      await TrackPlayer.play();
+    }
   }
 
-  function togglePlay() {
-    // TODO: integrate react-native-track-player
-    setPlaying(p => !p);
+  function formatTime(s: number): string {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${m}:${sec.toString().padStart(2, '0')}`;
+  }
+
+  if (!source) {
+    return (
+      <View style={styles.container}>
+        {title && <Text style={styles.title}>{title}</Text>}
+        <View style={styles.comingSoon}>
+          <Text style={styles.comingSoonText}>🎙 Audio coming soon</Text>
+        </View>
+      </View>
+    );
   }
 
   return (
@@ -45,27 +77,25 @@ export default function AudioPlayer({
       {title && <Text style={styles.title}>{title}</Text>}
       {language && <Text style={styles.language}>{language}</Text>}
 
-      {/* Progress bar */}
       <View style={styles.progressBar}>
         <View
           style={[
             styles.progressFill,
-            {width: duration > 0 ? `${(progress / duration) * 100}%` : '0%'},
+            {width: duration > 0 ? `${(position / duration) * 100}%` : '0%'},
           ]}
         />
       </View>
 
       <View style={styles.controls}>
-        <Text style={styles.time}>{formatTime(progress)}</Text>
-
+        <Text style={styles.time}>{formatTime(position)}</Text>
         <TouchableOpacity
-          style={styles.playButton}
+          style={[styles.playButton, !loaded && styles.playButtonDisabled]}
           onPress={togglePlay}
-          accessibilityLabel={playing ? 'Pause audio' : 'Play audio'}
-          accessibilityRole="button">
-          <Text style={styles.playIcon}>{playing ? '⏸' : '▶'}</Text>
+          accessibilityLabel={isPlaying ? 'Pause audio' : 'Play audio'}
+          accessibilityRole="button"
+          disabled={!loaded}>
+          <Text style={styles.playIcon}>{isPlaying ? '⏸' : '▶'}</Text>
         </TouchableOpacity>
-
         <Text style={styles.time}>{formatTime(duration)}</Text>
       </View>
     </View>
@@ -115,6 +145,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  playButtonDisabled: {
+    opacity: 0.5,
+  },
   playIcon: {
     fontSize: 20,
     color: '#FFFFFF',
@@ -124,5 +157,14 @@ const styles = StyleSheet.create({
     color: '#666',
     minWidth: 36,
     textAlign: 'center',
+  },
+  comingSoon: {
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  comingSoonText: {
+    fontSize: 14,
+    color: '#888',
+    fontStyle: 'italic',
   },
 });
