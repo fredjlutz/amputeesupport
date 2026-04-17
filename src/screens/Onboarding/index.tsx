@@ -10,6 +10,7 @@ import {useAppStore} from '../../store';
 import {SUPPORTED_LANGUAGES, SupportedLanguageCode} from '../../i18n';
 import {PHASES, Phase} from '../../constants/phases';
 import {CRISIS} from '../../constants/crisis';
+import notifee, {AuthorizationStatus} from '@notifee/react-native';
 import {scheduleWeeklyMoodCheck} from '../../services/notifications';
 import {COLORS} from '../../constants/colors';
 
@@ -43,11 +44,17 @@ export default function OnboardingScreen(): React.JSX.Element {
     setLanguage(code); // updates i18n immediately so step 2+ text changes
   }
 
-  function handleGetStarted() {
+  async function handleGetStarted() {
     setPhase(selectedPhase);
     giveConsent();
     completeOnboarding();
-    scheduleWeeklyMoodCheck();
+
+    // Request notification permission after consent is recorded.
+    // Notifications are local-only — no network dependency.
+    const settings = await notifee.requestPermission();
+    if (settings.authorizationStatus >= AuthorizationStatus.AUTHORIZED) {
+      scheduleWeeklyMoodCheck();
+    }
   }
 
   // ── Step 1: Welcome + Language ────────────────────────────────────────────

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+    <!-- ── App identity ───────────────────────────────────────────────── -->
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>NAVU</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+
+    <!-- ── Launch ─────────────────────────────────────────────────────── -->
+    <key>UILaunchStoryboardName</key>
+    <string>LaunchScreen</string>
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>arm64</string>
+    </array>
+
+    <!-- ── Orientation ────────────────────────────────────────────────── -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <!-- ── Camera (Mirror Therapy) ────────────────────────────────────── -->
+    <key>NSCameraUsageDescription</key>
+    <string>NAVU uses the front camera as a mirror surface during guided mirror therapy sessions to help reduce phantom limb pain. The camera feed is not recorded or stored.</string>
+
+    <!-- ── Microphone (required by react-native-camera even when audio is disabled) -->
+    <key>NSMicrophoneUsageDescription</key>
+    <string>NAVU may access the microphone as part of the camera session used for mirror therapy. Audio is not recorded.</string>
+
+    <!-- ── Photo library (optional — skin photo logging, Phase 2) ─────── -->
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>NAVU can save skin check photos to your photo library for your own records. Photos are stored only on this device.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>NAVU can save skin check photos to your photo library for your own records.</string>
+
+    <!-- ── Local notifications (@notifee) ────────────────────────────── -->
+    <!-- iOS requests notification permission at runtime via notifee.requestPermission() -->
+    <!-- No plist key required — permission prompt is shown during onboarding -->
+
+    <!-- ── Background audio (react-native-track-player) ─────────────── -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>audio</string>
+        <string>fetch</string>
+    </array>
+
+    <!-- ── ATS — disable only for local dev (Metro bundler uses HTTP) ── -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+        <!-- Remove NSAllowsArbitraryLoads before App Store submission -->
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+    </dict>
+
+    <!-- ── React Native ───────────────────────────────────────────────── -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string></string>
+
+</dict>
+</plist>
