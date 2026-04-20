@@ -151,34 +151,6 @@ Defined in `src/constants/phases.ts`. Content in the exercise library and journe
 
 ---
 
-## The nine journey moments
-
-From `content-strategy.md`. Peer stories are sequenced by moment. Users see their current moment first but can browse freely.
-
-1. The decision or diagnosis (before anything happens)
-2. First hours and days in hospital
-3. Coming home (the cliff edge)
-4. The long wait (SA-specific — 3–6 years, not 6–8 weeks)
-5. The first fitting
-6. The bad days
-7. The family's perspective
-8. Practical milestones
-9. Living with it, years later
-
----
-
-## Clinical partners
-
-| Partner | Role |
-|---|---|
-| Zimele NPC (Cape Town) | Clinical validation, peer story recruitment |
-| Stellenbosch University | Content review, academic partnership |
-| SADAG | Mental health content, crisis pathway |
-| Össur SA | Prosthetist network, mobility clinic access |
-| Vula Mobile | Clinical referral pathway integration |
-
----
-
 ## Running the app
 
 ```bash
@@ -196,13 +168,11 @@ npx react-native start
 
 ---
 
-## Content production notes
+## Skills
 
-- Exercise videos and skin care content require clinical review before publication
-- Peer stories require safety review only (no clinical misinformation, no crisis-risk content)
-- All audio narration: mother-tongue voices — not AI translation
-- Written content: preserve storyteller's dialect and idiom — do not edit for standard written English
-- Compression wrapping (figure-8 technique) is the highest-priority exercise video to produce
+Use `/journey-moments` for peer story sequencing context.
+Use `/clinical-partners` for partner roles and review requirements.
+Use `/content-production` for content rules, priorities, and the production checklist.
 
 ---
 
